@@ -33,10 +33,21 @@ def create_visitor(request):
     if "car_plate_image" in request.FILES:
         data["car_plate_image"] = request.FILES["car_plate_image"]
 
-    if request.user.is_authenticated:
+    guard_id = data.get("guard_id")
+    if guard_id:
+        try:
+            User.objects.get(id=guard_id)
+            data["guard"] = guard_id
+        except User.DoesNotExist:
+            return Response(
+                {"success": False, "message": "Invalid guard_id"}, status=400
+            )
+    elif request.user.is_authenticated:
         data["guard"] = request.user.id
     else:
-        data["guard"] = User.objects.first().id
+        return Response(
+            {"success": False, "message": "guard_id is required"}, status=400
+        )
 
     serializer = VisitorSerializer(data=data, context={"request": request})
     if serializer.is_valid():

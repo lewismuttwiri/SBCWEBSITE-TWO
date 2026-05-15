@@ -7,6 +7,7 @@ import {
   StyleSheet,
   Alert,
 } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import API from "../services/api";
 
 export default function LoginScreen({ navigation }) {
@@ -29,6 +30,9 @@ export default function LoginScreen({ navigation }) {
 
       // ✅ IMPORTANT CHECK (THIS WAS MISSING)
       if (response.data.success === true) {
+
+        await AsyncStorage.setItem("guard_user_id", String(response.data.user_id));
+        await AsyncStorage.setItem("guard_username", response.data.username);
 
         Alert.alert("Success", "Login successful");
 
