@@ -10,6 +10,7 @@ class Visitor(models.Model):
     VISITOR_TYPE = (
         ('guest', 'Guest'),
         ('contractor', 'Contractor'),
+        ('supplier', 'Supplier'),
     )
     guard = models.ForeignKey(
         User,
@@ -48,5 +49,30 @@ class Visitor(models.Model):
      # Guard who registered
      
     guard_note      = models.TextField(blank=True)
+    company_name = models.CharField(
+        max_length=200,
+        blank=True,
+        default=""
+    )
+    delivery_note_number = models.CharField(
+        max_length=100,
+        blank=True,
+        default=""
+    )
+    invoice_number = models.CharField(
+        max_length=100,
+        blank=True,
+        default=""
+    )
+    lpo_number = models.CharField(
+        max_length=100,
+        blank=True,
+        default=""
+    )
+    supplier_notes = models.TextField(
+        blank=True,
+        default=""
+    )
+
     def __str__(self):
         return f"{self.full_name} — {self.status}"
